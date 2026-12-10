@@ -1,0 +1,420 @@
+---
+import SiteLayout from "../components/SiteLayout.astro";
+
+const slides = [
+    {
+        src: "/assets/wp/Industrial-Automation-and-Industry-4.0-Experts.png",
+        alt: "Industrial Automation and Industry 4.0 Experts",
+    },
+    {
+        src: "/assets/wp/Deep-Domain-Expertise.png",
+        alt: "Deep Domain Expertise",
+    },
+    {
+        src: "/assets/wp/Business-Led-Solutions.png",
+        alt: "Business Led Solutions",
+    },
+    {
+        src: "/assets/wp/Partnership-With-Leading-OEMs.png",
+        alt: "Partnership With Leading OEMs",
+    },
+    {
+        src: "/assets/wp/Success-Stories-to-Credit.png",
+        alt: "Success Stories to Credit",
+    },
+];
+const services = [
+    {
+        icon: "automation-solutions.svg",
+        text: "Automation system (PLC, SCADA & DCS) supply, integration and commissioning",
+    },
+    {
+        icon: "design-and-supply.svg",
+        text: "Design and supply of control panels, MCC, RIO & distribution panels",
+    },
+    {
+        icon: "software-development-reporting.svg",
+        text: "Software development and MIS reporting solutions",
+    },
+    {
+        icon: "automation-solutions.svg",
+        text: "Automation solutions for US FDA 21CFR part11 compliance",
+    },
+    {
+        icon: "legacy-control-systems.svg",
+        text: "Up-gradation and Migration of legacy systems & Centralized data integration",
+    },
+    {
+        icon: "smart-factory-solutions.svg",
+        text: "Design, supply and implementation of IIoT smart factory solutions",
+    },
+    {
+        icon: "virtualization.svg",
+        text: "Virtualization for Automation systems",
+    },
+    {
+        icon: "support-and-amc.svg",
+        text: "Automation training to plant engineering, maintenance team and freshers",
+    },
+    {
+        icon: "support-and-amc.svg",
+        text: "Troubleshooting (both on-site and remote) support and AMC",
+    },
+];
+const domains = [
+    "Pharmaceutical and Bio-Technology",
+    "Dairy & Beverages",
+    "Automotive",
+    "Virtulization",
+    "CPG (Packaged food processing, Cosmetics)",
+    "Brewery & Distillery",
+    "Vegetable Oil",
+    "Industry 4.0",
+];
+---
+
+<SiteLayout title="Home" active="home">
+    <div id="top"></div>
+    <section class="home-first-screen">
+        <section class="home-carousel mx-auto" aria-label="IoTation highlights">
+            <h1 class="sr-only">
+                Industrial Automation and Industry 4.0 Experts
+            </h1>
+            <div class="carousel-track">
+                {slides.map((slide, index) => (
+                    <div
+                        class:list={[
+                            "carousel-slide",
+                            { "is-active": index === 0 },
+                        ]}
+                        aria-hidden={index !== 0}
+                    >
+                        <img src={slide.src} alt={slide.alt} />
+                    </div>
+                ))}
+            </div>
+            <button
+                class="carousel-arrow previous"
+                type="button"
+                aria-label="Previous slide"
+            >
+                ←
+            </button>
+            <button
+                class="carousel-arrow next"
+                type="button"
+                aria-label="Next slide"
+            >
+                →
+            </button>
+            <div class="carousel-controls" aria-label="Choose a slide">
+                {slides.map((slide, index) => (
+                    <button
+                        class:list={[
+                            "carousel-dot",
+                            { "is-active": index === 0 },
+                        ]}
+                        type="button"
+                        aria-label={`Show slide ${index + 1}: ${slide.alt}`}
+                        aria-pressed={index === 0}
+                    ></button>
+                ))}
+            </div>
+        </section>
+
+        <section class="home-intro section-pad container">
+            <div class="container intro-grid mx-auto">
+                <p>
+                    Specializes in delivering tailor-made automation systems for
+                    diverse sectors, including Pharmaceutical and
+                    Bio-Technology, Dairy &amp; Beverages, Vegetable Oil,
+                    Brewery, Distillery and more. Our team of experienced
+                    engineers, technology experts, and visionaries work
+                    collaboratively to create reliable and future-ready
+                    solutions that address complex industrial challenges.
+                </p>
+            </div>
+        </section>
+    </section>
+
+    <section class="home-copy section-pad">
+        <div class="container split-copy">
+            <div>
+                <span class="eyebrow">IoTation</span>
+                <h2>
+                    IoT plus
+                    <br />
+                    <em>Automation</em>
+                </h2>
+            </div>
+            <div class="copy-column">
+                <p>
+                    We are at the forefront of driving industrial innovation
+                    through advanced automation and IoT technologies. Our
+                    solutions are designed to bridge the gap between machines,
+                    processes and data enabling businesses to thrive in a
+                    connected world.
+                </p>
+                <p>
+                    We help our customers to achieve solutions that are
+                    practical and feasible to build, operate and maintain with
+                    right know-how and the right analysis.
+                </p>
+                <p>Qualified partner of B&amp;R Automations Systems.</p>
+                <p>ThinManager&reg; Certified Integrator/OEM Partner of Rockwell Automation for virtualization solutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="track-section section-pad">
+        <div class="container">
+            <div class="section-heading">
+                <span class="eyebrow">Our Track Record</span>
+                <h2>
+                    Success Stories
+                    <br />
+                    <em>Over Years</em>
+                </h2>
+                <span class="section-rule"></span>
+            </div>
+            <div class="track-grid">
+                <article>
+                    <strong aria-label="75+">
+                        <span class="counter-number" data-target="75">
+                            1
+                        </span>
+                        <small>+</small>
+                    </strong>
+                    <h3>Happy Customers</h3>
+                    <p>
+                        We have ensured our customers are happy engaging with
+                        us.
+                    </p>
+                </article>
+                <article>
+                    <strong aria-label="200+">
+                        <span class="counter-number" data-target="200">
+                            1
+                        </span>
+                        <small>+</small>
+                    </strong>
+                    <h3>Projects delivered</h3>
+                    <p>
+                        Experience of delivering 200+ projects for 10 line of
+                        businesses.
+                    </p>
+                </article>
+                <article>
+                    <strong aria-label="100%">
+                        <span class="counter-number" data-target="100">
+                            1
+                        </span>
+                        <small>%</small>
+                    </strong>
+                    <h3>On time delivery</h3>
+                    <p>
+                        We have delivered all the project on time within budget.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-services section-pad">
+        <div class="container">
+            <div class="section-heading centered">
+                <span class="eyebrow">IoTation</span>
+                <h2>Solutions &amp; Services</h2>
+                <span class="section-rule"></span>
+                <p>
+                    Solutions for basic control system to latest industry 4.0
+                    smart factory solutions (IIOT). Automation solutions from
+                    standalone systems up to enterprise level applications.
+                </p>
+            </div>
+            <p class="subheading">Implemented with Industry best pratices</p>
+            <div class="home-service-grid">
+                {services.map((service) => (
+                    <article>
+                        <img src={`/assets/wp/${service.icon}`} alt="" />
+                        <p>{service.text}</p>
+                    </article>
+                ))}
+            </div>
+            <div class="center-link">
+                <a class="button button-outline" href="/what-we-do/">
+                    Services <span>↗</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-domains section-pad">
+        <div class="container">
+            <div class="section-heading centered">
+                <span class="eyebrow">Domain Expertise</span>
+                <h2>
+                    Automation Expertise in
+                    <br />
+                    <em>lines of businesses</em>
+                </h2>
+                <span class="section-rule"></span>
+            </div>
+            <div class="business-lines">
+                <ul>
+                    {domains.slice(0, 4).map((name) => (
+                        <li>
+                            <span class="business-check" aria-hidden="true">
+                                ✓
+                            </span>
+                            {name}
+                        </li>
+                    ))}
+                </ul>
+                <ul>
+                    {domains.slice(4).map((name) => (
+                        <li>
+                            <span class="business-check" aria-hidden="true">
+                                ✓
+                            </span>
+                            {name}
+                        </li>
+                    ))}
+                </ul>
+            </div>
+            <div class="center-link">
+                <a class="button button-outline" href="/domain-expertise/">
+                    Domain Expertise <span>↗</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials section-pad">
+        <div class="container testimonial-inner">
+            <div>
+                <span class="eyebrow">Testimonial</span>
+                <h2>What People Say?</h2>
+                <span class="section-rule left"></span>
+            </div>
+            <div class="testimonial-quotes">
+                <blockquote>
+                    “Excellent technical support. Professional company. Honor
+                    commitments.”
+                </blockquote>
+                <blockquote>
+                    “Excellent support, Highly technical people, appropriate
+                    automation solutions.”
+                </blockquote>
+            </div>
+        </div>
+        <div class="container testimonial-visual">
+            <img
+                src="/assets/wp/iotation-website-images-1024x576.png"
+                alt="IoTation TechSys LLP"
+            />
+        </div>
+    </section>
+
+    <section class="promise-section">
+        <div class="container promise-inner">
+            <div>
+                <h2>
+                    We deliver what
+                    <br />
+                    <em>we promise</em>
+                </h2>
+                <p>
+                    Our domain and technical expertise allows us to build
+                    innovative solutions to meet customer expectations and many
+                    times aspirations too.
+                </p>
+            </div>
+            <a class="button button-primary" href="/contact/">
+                Contact us <span>↗</span>
+            </a>
+        </div>
+    </section>
+
+    <script>
+        const slides = Array.from(
+            document.querySelectorAll<HTMLElement>(".carousel-slide"),
+        );
+        const dots = Array.from(
+            document.querySelectorAll<HTMLButtonElement>(".carousel-dot"),
+        );
+        let current = 0;
+        const show = (index: number) => {
+            current = (index + slides.length) % slides.length;
+            slides.forEach((slide, i) => {
+                slide.classList.toggle("is-active", i === current);
+                slide.setAttribute("aria-hidden", String(i !== current));
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle("is-active", i === current);
+                dot.setAttribute("aria-pressed", String(i === current));
+            });
+        };
+        document
+            .querySelector(".carousel-arrow.previous")
+            ?.addEventListener("click", () => show(current - 1));
+        document
+            .querySelector(".carousel-arrow.next")
+            ?.addEventListener("click", () => show(current + 1));
+        dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
+        let timer = window.setInterval(() => show(current + 1), 6500);
+        document
+            .querySelector(".home-carousel")
+            ?.addEventListener("mouseenter", () => window.clearInterval(timer));
+        document
+            .querySelector(".home-carousel")
+            ?.addEventListener("mouseleave", () => {
+                timer = window.setInterval(() => show(current + 1), 6500);
+            });
+
+        const countSection = document.querySelector(".track-section");
+        const counters = Array.from(
+            document.querySelectorAll<HTMLElement>(".counter-number"),
+        );
+        let countersStarted = false;
+        const startCounters = () => {
+            if (countersStarted) return;
+            countersStarted = true;
+            const reducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)",
+            ).matches;
+            counters.forEach((counter) => {
+                const target = Number(counter.dataset.target);
+                const from = Number(counter.textContent) || 1;
+                if (reducedMotion) {
+                    counter.textContent = target.toLocaleString("en-US");
+                    return;
+                }
+                const startedAt = performance.now();
+                const animate = (now: number) => {
+                    const progress = Math.min((now - startedAt) / 1600, 1);
+                    counter.textContent = Math.round(
+                        from + (target - from) * progress,
+                    ).toLocaleString("en-US");
+                    if (progress < 1) requestAnimationFrame(animate);
+                    else counter.textContent = target.toLocaleString("en-US");
+                };
+                requestAnimationFrame(animate);
+            });
+        };
+        if (countSection && "IntersectionObserver" in window) {
+            const counterObserver = new IntersectionObserver(
+                (entries) => {
+                    if (entries.some((entry) => entry.isIntersecting)) {
+                        startCounters();
+                        counterObserver.disconnect();
+                    }
+                },
+                { threshold: 0.3 },
+            );
+            counterObserver.observe(countSection);
+        } else {
+            startCounters();
+        }
+    </script>
+</SiteLayout>

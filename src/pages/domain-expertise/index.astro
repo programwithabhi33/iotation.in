@@ -1,0 +1,17 @@
+---
+import SiteLayout from '../../components/SiteLayout.astro';
+const areas = [
+  { title: 'Pharmaceutical and Bio-Technology', image: 'Pharmaceuticals_1-1024x576.png', items: ['Batch Process Systems', 'Fermentation', 'Bioreactors', 'Media/Buffer Systems', 'Solvent (Storage, Dispensing & Recovery)', 'Centrifuge', 'Formulation, Blending, Mixing & Granulation', 'Filtration', 'Bio-Kill', 'Weighing & Dispensing', 'CIP & SIP'] },
+  { title: 'Dairy & Beverages', image: 'Dairy_1-1024x576.png', items: ['Raw Milk Handling', 'Milk Processing', 'Pasteurization', 'Separator', 'Sterilizer, Dryer & Evaporator', 'Batching Systems', 'Sugar Dissolving Systems', 'CIP & SIP'] },
+  { title: 'Vegetable Oil', image: 'Vegetable-Oil-1024x576.png', items: ['Preparatory', 'Solvent Extraction', 'Deodorization and Bleacher', 'Dry- Fractionation', 'Crystallization and Filter Press', 'Hydrogenation', 'Separator', 'Tank Farm'] },
+  { title: 'Brewery', image: 'Brewery-1024x576.png', items: ['Raw Material Handling', 'Brewhouse ( Mash, Wort, LT, Whirlpool, Mash Filter)', 'Fermentation', 'Yeast Handling', 'Filtration & BBT', 'Brewhouse CIP & Cellar CIP'] },
+  { title: 'Distillery', image: 'Distillery_1-1024x576.png', items: ['Liquefaction', 'Fermentation', 'Distillation', 'Evaporation', 'MSDH (Ethanol)'] },
+  { title: 'Added Solutions', image: 'Added-Solutions-U-1024x576.png', items: ['IIOT (Industry 4.0) Smart Factory Solutions', 'Utility (HVAC & BMS)', 'Power and Energy Monitoring', 'Centralized Process data collection, Monitoring and Reporting', 'Centralized audit trail, Time Synchronization', 'Centralized Data Backup Management', '21 CFR Part 11 Validation & Documentation', 'Up-gradation and Migration of legacy systems (PLC & SCADA)', 'Virtualization'] },
+];
+---
+<SiteLayout title="Domain Expertise" active="domains">
+  <div id="top"></div>
+  <section class="domain-page-hero"><div class="container domain-hero-grid"><div><span class="eyebrow">Domain Expertise</span><h1>Experts in multiple<br />Lines of businsses</h1><span class="section-rule left"></span><p>Industrial automation expertise in Pharmaceutical and Bio-Technology, Dairy &amp; Beverages, Vegetable Oil, Brewery, Distillery, and Others.</p></div><img src="/assets/wp/Domain_iotation1-1024x1024.png" alt="Domain_iotation1" /></div></section>
+  <section class="industry-details section-pad"><div class="container">{areas.map((area, index) => <article class="industry-row" id={`industry-${index + 1}`}><div class="industry-image"><img src={`/assets/wp/${area.image}`} alt={area.title} /><span>0{index + 1}</span></div><div class="industry-copy"><h2>{area.title}</h2><span class="section-rule left"></span><ul class="industry-list">{area.items.map((item) => <li>{item}</li>)}</ul></div></article>)}</div></section>
+  <section class="promise-section"><div class="container promise-inner"><div><h2>We deliver what<br /><em>we promise</em></h2><p>Our domain and technical expertise allows us to build innovative solutions to meet customer expectations and many times aspirations too.</p></div><a class="button button-primary" href="/contact/">Contact us <span>↗</span></a></div></section>
+</SiteLayout>

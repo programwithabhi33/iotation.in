@@ -1,0 +1,120 @@
+---
+import "../styles/global.css";
+const { title = "IoTation", active = "" } = Astro.props;
+const links = [
+    { label: "Home", href: "/", key: "home" },
+    { label: "About", href: "/about-us2/", key: "about" },
+    { label: "Services", href: "/what-we-do/", key: "services" },
+    { label: "Domain Expertise", href: "/domain-expertise/", key: "domains" },
+    { label: "Contact", href: "/contact/", key: "contact" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#ffffff" />
+        <link rel="icon" type="image/jpeg" sizes="32x32" href="/favicon.jpg" />
+        <link rel="icon" type="image/jpeg" sizes="192x192" href="/favicon-192.jpg" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.jpg" />
+        <title>{title} | IoTation – IOT &amp; Industrial Automation</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            rel="preconnect"
+            href="https://fonts.gstatic.com"
+            crossorigin="anonymous"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="nav-wrap">
+                <a class="brand" href="/" aria-label="IoTation home">
+                    <img
+                        src="/assets/wp/cropped-IoTATION-logo-Small_15032024-195x44.jpg"
+                        alt="IoTation"
+                    />
+                </a>
+                <button
+                    class="menu-toggle"
+                    aria-expanded="false"
+                    aria-controls="primary-nav"
+                    aria-label="Open navigation"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav
+                    id="primary-nav"
+                    class="nav-links"
+                    aria-label="Main navigation"
+                >
+                    {links.map((link) => (
+                        <a
+                            href={link.href}
+                            class:list={{ active: active === link.key }}
+                            aria-current={
+                                active === link.key ? "page" : undefined
+                            }
+                        >
+                            {link.label}
+                        </a>
+                    ))}
+                </nav>
+            </div>
+        </header>
+        <main>
+            <slot />
+        </main>
+        <footer class="site-footer">
+            <div class="container footer-main">
+                <div class="footer-brand">
+                    <a href="/">
+                        <img
+                            src="/assets/wp/cropped-IoTATION-logo-Small_15032024-195x44.jpg"
+                            alt="IoTation"
+                        />
+                    </a>
+                    <p>IOT &amp; Industrial Automation</p>
+                </div>
+                <div class="footer-links">
+                    {links.slice(0, 4).map((link) => (
+                        <a href={link.href}>{link.label}</a>
+                    ))}
+                </div>
+                <div class="footer-links">
+                    <a href="mailto:contact@iotation.in">contact@iotation.in</a>
+                    <a href="tel:+919850304735">+91 9850304735</a>
+                    <a href="tel:+919284942415">+91 9284942415</a>
+                </div>
+                <div class="footer-message">
+                    <span>We deliver what we promise</span>
+                    <a class="button button-primary" href="/contact/">
+                        Contact us <b>↗</b>
+                    </a>
+                </div>
+            </div>
+        </footer>
+        <script>
+            const toggle = document.querySelector(".menu-toggle");
+            const nav = document.querySelector(".nav-links");
+            toggle?.addEventListener("click", () => {
+                const open = toggle.getAttribute("aria-expanded") === "true";
+                toggle.setAttribute("aria-expanded", String(!open));
+                nav?.classList.toggle("is-open", !open);
+            });
+            nav?.querySelectorAll("a").forEach((link) =>
+                link.addEventListener("click", () => {
+                    toggle?.setAttribute("aria-expanded", "false");
+                    nav?.classList.remove("is-open");
+                }),
+            );
+        </script>
+    </body>
+</html>

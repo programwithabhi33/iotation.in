@@ -1,0 +1,213 @@
+---
+import SiteLayout from "../../components/SiteLayout.astro";
+---
+
+<SiteLayout title="Contact Us" active="contact">
+    <div id="top"></div>
+    <section class="simple-page-heading">
+        <div class="container">
+            <span class="eyebrow">Contact Us</span>
+            <h1>Let's Collaborate</h1>
+            <span class="section-rule left"></span>
+            <p>
+                We would like to help you in achieving your aspirations. Feel
+                free to reach out for consultation and execution in Industrial
+                automation space.
+            </p>
+        </div>
+    </section>
+    <section class="contact-page section-pad">
+        <div class="container contact-page-grid">
+            <div class="contact-visual">
+                <img
+                    src="/assets/wp/iotation-cus-img-1-2.jpg"
+                    alt="IoTation industrial automation"
+                />
+                <div class="contact-photo-caption">Contact Us</div>
+                <img
+                    class="contact-art"
+                    src="/assets/wp/contact2-iotation-1024x576.png"
+                    alt=""
+                />
+            </div>
+            <div class="contact-details">
+                <span class="eyebrow">Contact</span>
+                <h2>Contact Us</h2>
+                <div class="contact-detail">
+                    <span>Address:</span>
+                    <p>
+                        Shed No.4, Yashwant Industrial Estate, Sinhgad Rd,
+                        Wadgaon Khurd, Pune, Maharashtra 411041
+                    </p>
+                </div>
+                <div class="contact-detail">
+                    <span>Phone:</span>
+                    <p>
+                        <a href="tel:+919850304735">+91 9850304735</a> /{" "}
+                        <a href="tel:+919284942415">+91 9284942415</a>
+                    </p>
+                </div>
+                <div class="contact-detail">
+                    <span>Email:</span>
+                    <p>
+                        <a href="mailto:contact@iotation.in">
+                            contact@iotation.in
+                        </a>
+                    </p>
+                </div>
+                <div class="contact-detail">
+                    <span>Hours:</span>
+                    <p>Mon-Fri 9:00AM - 6:00PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="contact-form-section section-pad">
+        <div class="container form-grid">
+            <div>
+                <h2>Contact</h2>
+                <span class="section-rule left"></span>
+            </div>
+            <form id="contact-form">
+                <div class="name-fields">
+                    <label>
+                        Name *
+                        <span>
+                            <input
+                                name="first"
+                                autocomplete="given-name"
+                                required
+                                placeholder="First"
+                            />
+                            <input
+                                name="last"
+                                autocomplete="family-name"
+                                placeholder="Last"
+                            />
+                        </span>
+                    </label>
+                </div>
+                <label>
+                    Phone Number *
+                    <input
+                        name="phone"
+                        type="tel"
+                        autocomplete="tel"
+                        required
+                    />
+                </label>
+                <label>
+                    Email *
+                    <input
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        required
+                    />
+                </label>
+                <label>
+                    Comment or Message
+                    <textarea
+                        name="message"
+                        rows="5"
+                        placeholder="Comment or Message"
+                    ></textarea>
+                </label>
+                <button class="button button-primary" type="submit">
+                    <span class="submit-spinner" aria-hidden="true" hidden></span>
+                    <span class="submit-label">Submit</span>
+                </button>
+                <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+    <script>
+        const contactForm = document.querySelector<HTMLFormElement>("#contact-form");
+        const contactStatus = document.querySelector<HTMLElement>("#contact-status");
+        const showContactStatus = (state: "sending" | "success" | "error", message: string) => {
+            if (!contactStatus) return;
+            contactStatus.replaceChildren();
+            contactStatus.dataset.state = state;
+
+            const text = document.createElement("span");
+            text.textContent = message;
+            contactStatus.append(text);
+        };
+
+        contactForm?.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (!contactForm.reportValidity()) return;
+
+            const submit = contactForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+            const submitLabel = submit?.querySelector<HTMLElement>(".submit-label");
+            const submitSpinner = submit?.querySelector<HTMLElement>(".submit-spinner");
+            if (submit) submit.disabled = true;
+            if (submitLabel) submitLabel.textContent = "Sending...";
+            if (submitSpinner) submitSpinner.hidden = false;
+            contactForm.setAttribute("aria-busy", "true");
+            showContactStatus("sending", "Sending your message...");
+
+            try {
+                const response = await fetch("/api/contact", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(Object.fromEntries(new FormData(contactForm))),
+                });
+                if (!response.ok) {
+                    const result = await response.json().catch(() => ({}));
+                    throw new Error(result.error || "Your message could not be sent. Please try again.");
+                }
+
+                contactForm.reset();
+                showContactStatus("success", "Thank you. Your message has been sent.");
+            } catch (error) {
+                showContactStatus(
+                    "error",
+                    error instanceof Error
+                        ? error.message
+                        : "Your message could not be sent. Please try again or contact us by email.",
+                );
+            } finally {
+                if (submit) submit.disabled = false;
+                if (submitLabel) submitLabel.textContent = "Submit";
+                if (submitSpinner) submitSpinner.hidden = true;
+                contactForm.removeAttribute("aria-busy");
+            }
+        });
+    </script>
+    <section class="contact-map-section">
+        <div class="container contact-map-grid">
+            <iframe
+                loading="lazy"
+                src="https://maps.google.com/maps?q=Office%20No.308%2C%20MCC%20Tower%2COpp.%20Shell%20Petrol%20Pump%2C%20Sinhgad%20Rd%2C%20near%20Lokmat%20Press%2C%20Vadgaon%20Khurd%2C%20Pune%2C%20Maharashtra%20411041&amp;t=m&amp;z=17&amp;output=embed&amp;iwloc=near"
+                title="Office No.308, MCC Tower,Opp. Shell Petrol Pump, Sinhgad Rd, near Lokmat Press, Vadgaon Khurd, Pune, Maharashtra 411041"
+                aria-label="Office No.308, MCC Tower,Opp. Shell Petrol Pump, Sinhgad Rd, near Lokmat Press, Vadgaon Khurd, Pune, Maharashtra 411041"
+            ></iframe>
+            <iframe
+                loading="lazy"
+                src="https://maps.google.com/maps?q=iotation%20Techsys%20LLP&amp;t=m&amp;z=20&amp;output=embed&amp;iwloc=near"
+                title="iotation Techsys LLP"
+                aria-label="iotation Techsys LLP"
+            ></iframe>
+        </div>
+    </section>
+    <section class="promise-section">
+        <div class="container promise-inner">
+            <div>
+                <h2>
+                    We deliver what
+                    <br />
+                    <em>we promise</em>
+                </h2>
+                <p>
+                    Our domain and technical expertise allows us to build
+                    innovative solutions to meet customer expectations and many
+                    times aspirations too.
+                </p>
+            </div>
+            <a class="button button-primary" href="/">
+                Home <span>↗</span>
+            </a>
+        </div>
+    </section>
+</SiteLayout>
