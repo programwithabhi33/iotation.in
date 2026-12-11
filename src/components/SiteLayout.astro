@@ -3,7 +3,7 @@ import "../styles/global.css";
 const { title = "IoTation", active = "" } = Astro.props;
 const links = [
     { label: "Home", href: "/", key: "home" },
-    { label: "About", href: "/about-us2/", key: "about" },
+    { label: "About", href: "/about-us/", key: "about" },
     { label: "Services", href: "/what-we-do/", key: "services" },
     { label: "Domain Expertise", href: "/domain-expertise/", key: "domains" },
     { label: "Contact", href: "/contact/", key: "contact" },
@@ -27,7 +27,7 @@ const links = [
             crossorigin="anonymous"
         />
         <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
             rel="stylesheet"
         />
     </head>
@@ -98,6 +98,11 @@ const links = [
                     <a class="button button-primary" href="/contact/">
                         Contact us <b>↗</b>
                     </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="container footer-copyright">
+                    Copyright &copy; {new Date().getFullYear()} IoTation
                 </div>
             </div>
         </footer>
