@@ -1,20 +1,96 @@
 ---
-import SiteLayout from '../../components/SiteLayout.astro';
+import SiteLayout from "../../components/SiteLayout.astro";
 const services = [
-  { title: 'Automation Solutions', icon: 'automation-solutions.svg', copy: 'Automation System (PLC, HMI, SCADA & DCS) Supply, Integration and Commissioning Automation Solutions for FDA 21CFR Part 11 Compliance' },
-  { title: 'Control Panels', icon: 'design-and-supply.svg', copy: 'Design and Supply of Control Panel, MCC, RIO & Distribution Panels' },
-  { title: 'Software Development', icon: 'software-development-reporting.svg', copy: 'Software Development and MIS Reporting Solutions' },
-  { title: 'Smart Factory Solutions', icon: 'smart-factory-solutions.svg', copy: 'Design, Supply and Implementation of IIoT Smart Factory Solutions, Production, Energy and Utility Monitoring, Vibration, Temperature condition Monitoring' },
-  { title: 'Legacy Control Systems', icon: 'legacy-control-systems.svg', copy: 'Upgradation and Migration of Legacy control Systems' },
-  { title: 'Data Solutions', icon: 'data-solutions.svg', copy: 'Centralized Data Integration & Analytical Solutions' },
-  { title: 'Business Improvement', icon: 'business-improvement.svg', copy: 'Customized Use Cases Solutions for Business Improvement' },
-  { title: 'Virtualization', icon: 'virtualization.svg', copy: 'Virtualization for Automation Systems' },
-  { title: 'Support and AMC', icon: 'support-and-amc.svg', copy: 'Troubleshooting (Both On-Site & Remote) Support and AMC' },
+    {
+        title: "Automation Solutions",
+        icon: "automation-solutions.svg",
+        copy: "Automation System (PLC, HMI, SCADA & DCS) Supply, Integration and Commissioning. Automation Solutions for FDA 21CFR Part 11 Compliance",
+    },
+    {
+        title: "Control Panels",
+        icon: "design-and-supply.svg",
+        copy: "Design and Supply of Control Panel, MCC, RIO & Distribution Panels",
+    },
+    {
+        title: "Software Development",
+        icon: "software-development-reporting.svg",
+        copy: "Software Development and MIS Reporting Solutions",
+    },
+    {
+        title: "Smart Factory Solutions",
+        icon: "smart-factory-solutions.svg",
+        copy: "Design, Supply and Implementation of IIoT Smart Factory Solutions, Production, Energy and Utility Monitoring, Vibration, Temperature condition Monitoring",
+    },
+    {
+        title: "Legacy Control Systems",
+        icon: "legacy-control-systems.svg",
+        copy: "Upgradation and Migration of Legacy control Systems",
+    },
+    {
+        title: "Data Solutions",
+        icon: "data-solutions.svg",
+        copy: "Centralized Data Integration & Analytical Solutions",
+    },
+    {
+        title: "Business Improvement",
+        icon: "business-improvement.svg",
+        copy: "Customized Use Cases Solutions for Business Improvement",
+    },
+    {
+        title: "Virtualization",
+        icon: "virtualization.svg",
+        copy: "Virtualization for Automation Systems",
+    },
+    {
+        title: "Support and AMC",
+        icon: "support-and-amc.svg",
+        copy: "Troubleshooting (Both On-Site & Remote) Support and AMC",
+    },
 ];
 ---
+
 <SiteLayout title="What we do" active="services">
-  <div id="top"></div>
-  <section class="simple-page-heading"><div class="container"><span class="eyebrow">Services</span><h1>What we do</h1><span class="section-rule left"></span></div></section>
-  <section class="services-page-section section-pad"><div class="container"><div class="services-page-grid">{services.map((service) => <article class="services-page-card"><div class="service-card-head"><img src={`/assets/wp/${service.icon}`} alt="" /></div><h2>{service.title}</h2><span class="card-rule"></span><p>{service.copy}</p></article>)}</div></div></section>
-  <section class="promise-section"><div class="container promise-inner"><div><h2>We deliver what<br /><em>we promise</em></h2><p>Our domain and technical expertise allows us to build innovative solutions to meet customer expectations and many times aspirations too.</p></div><a class="button button-primary" href="/contact/">Contact us <span>↗</span></a></div></section>
+    <div id="top"></div>
+    <section class="simple-page-heading">
+        <div class="container">
+            <span class="eyebrow">Services</span>
+            <h1>What we do</h1>
+            <span class="section-rule left"></span>
+        </div>
+    </section>
+    <section class="services-page-section section-pad">
+        <div class="container">
+            <div class="services-page-grid">
+                {services.map((service) => (
+                    <article class="services-page-card">
+                        <div class="service-card-head">
+                            <img src={`/assets/wp/${service.icon}`} alt="" />
+                        </div>
+                        <h2>{service.title}</h2>
+                        <span class="card-rule"></span>
+                        <p>{service.copy}</p>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+    <section class="promise-section">
+        <div class="container promise-inner">
+            <div>
+                <h2>
+                    We deliver what
+                    <br />
+                    <em>we promise</em>
+                </h2>
+                <p>
+                    Our domain and technical expertise allows us to build
+                    innovative solutions to meet customer expectations and many
+                    times aspirations too.
+                </p>
+            </div>
+            <a class="button button-primary" href="/contact/">
+                Contact us <span>↗</span>
+            </a>
+        </div>
+    </section>
 </SiteLayout>
